@@ -29,7 +29,7 @@ export const Header: React.FC = () => {
 
         {/* Center Search Bar (Desktop) */}
         <div className="hidden md:block flex-1 max-w-sm mx-4">
-          <ToolSearch placeholder="Search 25+ browser tools..." />
+          <ToolSearch placeholder="Search 45+ browser tools..." />
         </div>
 
         {/* Desktop Nav */}

@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
             </li>
             <li>
               <Link href="/tools" className="hover:text-[#0B0B0F] transition-colors">
-                All 25 Tools
+                All 46 Tools
               </Link>
             </li>
             <li>
