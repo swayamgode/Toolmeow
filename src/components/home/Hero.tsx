@@ -31,16 +31,16 @@ export const Hero: React.FC = () => {
             <span>Zero Server Uploads &bull; 100% Client-Side Privacy</span>
           </div>
 
-          {/* Main Headline (Identical typography style to the Selly reference image) */}
+          {/* Main Headline */}
           <h1 className="relative text-4xl sm:text-6xl md:text-[72px] lg:text-[78px] font-extrabold text-[#0B0B0F] tracking-[-0.035em] leading-[1.08] max-w-4xl mx-auto mb-6">
-            Maximize Your Day,
+            Free Browser Tools,
             <br />
-            <span className="text-[#0B0B0F]">Minimize Distractions</span>
+            <span className="text-[#0B0B0F]">Built for Privacy</span>
           </h1>
 
           {/* Subtitle */}
           <p className="relative text-base sm:text-lg md:text-xl text-[#5B5B66] max-w-2xl mx-auto mb-9 leading-relaxed font-normal">
-            ToolMeow empowers you to take control of your time with seamless, zero-upload browser tools, helping you stay focused, private, and productive.
+            Compress images, merge PDFs, calculate GST, EMI &amp; BMI, format JSON, and run 46+ fast utilities 100% locally in your browser with zero uploads.
           </p>
 
           {/* Two CTA Buttons (Identical to reference screenshot) */}
@@ -51,7 +51,7 @@ export const Hero: React.FC = () => {
               className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#111116] text-white text-sm font-bold shadow-selly-dark hover:bg-[#202028] transition-all hover:scale-[1.02] active:scale-95"
             >
               <Layers className="w-4 h-4 text-white" />
-              <span>Browse 25+ Tools</span>
+              <span>Browse 46+ Free Tools</span>
             </Link>
 
             {/* Secondary Light Pill Button */}

@@ -9,23 +9,28 @@ import { RecentlyAddedSection } from '@/components/home/RecentlyAddedSection';
 import { WhyToolMeow } from '@/components/home/WhyToolMeow';
 import { HomeSeoContent } from '@/components/home/HomeSeoContent';
 import { AdSlot } from '@/components/ads/AdSlot';
-import { buildWebsiteJsonLd, constructMetadata } from '@/lib/seo';
+import { buildWebsiteJsonLd, buildOrganizationJsonLd, constructMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Free Browser Tools — Fast, Private, Zero Uploads',
+  title: 'ToolMeow — 46+ Free Online Tools (PDF, Image, Calculators & Dev)',
   description:
-    'Free online tools for image compression, PDF merging, loan EMI calculation, GST, QR code generation, unit conversions, and JSON formatting. 100% private in-browser execution.',
+    '46+ free online tools for image compression, PDF merging, BMI, GST, EMI, SIP calculators, JSON formatting, UUID, JWT & QR code generation. 100% browser-based, zero uploads.',
   path: '/',
 });
 
 export default function HomePage() {
-  const jsonLd = buildWebsiteJsonLd();
+  const websiteJsonLd = buildWebsiteJsonLd();
+  const orgJsonLd = buildOrganizationJsonLd();
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
       <div className="min-h-screen flex flex-col bg-[#FAFAF9]">
         <Header />

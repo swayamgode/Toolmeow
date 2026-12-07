@@ -8,6 +8,7 @@ import { ToolFAQ } from './ToolFAQ';
 import { RelatedTools } from './RelatedTools';
 import { ShieldCheck, BookOpen, ArrowRight } from 'lucide-react';
 import { ToolIcon } from './ToolIcon';
+import { parseMarkdown } from '@/lib/tools/markdown';
 
 export interface ToolLayoutProps {
   tool: ToolDefinition;
@@ -71,13 +72,13 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
       {/* 6. How to use (Numbered steps) */}
       {tool.content.howTo && tool.content.howTo.length > 0 && (
-        <section className="py-8 border-t border-[#E7E7E4]">
+        <section id="how-to" className="py-8 border-t border-[#E7E7E4]">
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B0B0F] tracking-tight mb-6">
             How to Use the {tool.name}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {tool.content.howTo.map((step, idx) => (
-              <div
+              <li
                 key={idx}
                 className="p-4 rounded-xl bg-white border border-[#E7E7E4] flex items-start gap-3.5"
               >
@@ -85,20 +86,21 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
                   {idx + 1}
                 </div>
                 <p className="text-xs sm:text-sm text-[#5B5B66] leading-relaxed">{step}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
       )}
 
       {/* 7. About / Explanation / Formulas */}
       <section className="py-8 border-t border-[#E7E7E4]">
         <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B0B0F] tracking-tight mb-6">
-          Understanding {tool.name}
+          About {tool.name}
         </h2>
-        <div className="prose prose-sm max-w-none text-sm text-[#5B5B66] leading-relaxed space-y-4 whitespace-pre-line">
-          {tool.content.about}
-        </div>
+        <div
+          className="prose prose-sm max-w-none text-sm text-[#5B5B66] leading-relaxed space-y-3"
+          dangerouslySetInnerHTML={{ __html: parseMarkdown(tool.content.about) }}
+        />
       </section>
 
       {/* 8. FAQ */}

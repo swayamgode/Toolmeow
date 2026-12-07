@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BLOG_POSTS } from '@/config/blogs';
-import { constructMetadata } from '@/lib/seo';
+import { constructMetadata, buildBreadcrumbJsonLd, buildCollectionJsonLd } from '@/lib/seo';
+import { siteConfig } from '@/config/site';
 import { BookOpen, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
 import { CATEGORIES } from '@/config/categories';
 
@@ -15,8 +16,27 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function BlogIndexPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: siteConfig.url },
+    { name: 'Guides & Blog', url: `${siteConfig.url}/blog` },
+  ]);
+  const collectionJsonLd = buildCollectionJsonLd({
+    name: 'ToolMeow Guides & Tutorials',
+    description: 'Technical guides and practical examples for browser-based tools.',
+    url: `${siteConfig.url}/blog`,
+    items: BLOG_POSTS.map((p) => ({ name: p.title, url: `${siteConfig.url}/blog/${p.slug}` })),
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF9]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
       <Header />
       <main className="flex-1 max-w-[1100px] mx-auto px-4 sm:px-6 py-10 w-full">
         {/* Page Header */}

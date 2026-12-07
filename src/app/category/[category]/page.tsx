@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
@@ -7,7 +8,7 @@ import { ToolCard } from '@/components/tools/ToolCard';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { TOOLS } from '@/config/tools';
 import { CATEGORIES, type ToolCategory } from '@/config/categories';
-import { constructMetadata, buildBreadcrumbJsonLd } from '@/lib/seo';
+import { constructMetadata, buildBreadcrumbJsonLd, buildCollectionJsonLd } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
 
 export function generateStaticParams() {
@@ -47,11 +48,24 @@ export default async function CategoryPage({
     { name: cat.name, url: `${siteConfig.url}/category/${cat.slug}` },
   ]);
 
+  const collectionJsonLd = buildCollectionJsonLd({
+    name: `${cat.name} — Free Online Tools`,
+    description: cat.description,
+    url: `${siteConfig.url}/category/${cat.slug}`,
+    items: tools.map((t) => ({ name: t.name, url: `${siteConfig.url}/tools/${t.slug}` })),
+  });
+
+  const otherCategories = Object.values(CATEGORIES).filter((c) => c.slug !== cat.slug);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF9]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
       <Header />
       <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-8">
@@ -83,6 +97,21 @@ export default async function CategoryPage({
             ))}
           </div>
         )}
+
+        <section className="mt-12 pt-8 border-t border-[#E7E7E4]">
+          <h2 className="text-lg font-extrabold text-[#0B0B0F] mb-4">Explore Other Tool Categories</h2>
+          <div className="flex flex-wrap gap-2.5">
+            {otherCategories.map((other) => (
+              <Link
+                key={other.slug}
+                href={`/category/${other.slug}`}
+                className="px-4 py-2 rounded-full bg-white border border-[#E7E7E4] text-xs font-semibold text-[#5B5B66] hover:border-[#4F46E5] hover:text-[#4F46E5] transition-colors"
+              >
+                {other.name}
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <AdSlot slot="footer" className="mt-12" />
       </main>

@@ -32,31 +32,32 @@ export const Accordion: React.FC<AccordionProps> = ({
         const isOpen = openId === item.id;
         return (
           <div key={item.id} className="py-4">
-            <button
-              type="button"
-              onClick={() => toggle(item.id)}
-              className="w-full flex items-center justify-between text-left text-base font-semibold text-[#0B0B0F] hover:text-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-md py-1 transition-colors"
-              aria-expanded={isOpen}
-              aria-controls={`accordion-content-${item.id}`}
-              id={`accordion-btn-${item.id}`}
-            >
-              <span>{item.title}</span>
-              <ChevronDown
-                className={`w-5 h-5 text-[#5B5B66] transition-transform duration-200 shrink-0 ml-4 ${
-                  isOpen ? 'rotate-180 text-[#4F46E5]' : ''
-                }`}
-              />
-            </button>
-            {isOpen && (
-              <div
-                id={`accordion-content-${item.id}`}
-                role="region"
-                aria-labelledby={`accordion-btn-${item.id}`}
-                className="mt-3 text-sm leading-relaxed text-[#5B5B66]"
+            <h3>
+              <button
+                type="button"
+                onClick={() => toggle(item.id)}
+                className="w-full flex items-center justify-between text-left text-base font-semibold text-[#0B0B0F] hover:text-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-md py-1 transition-colors"
+                aria-expanded={isOpen}
+                aria-controls={`accordion-content-${item.id}`}
+                id={`accordion-btn-${item.id}`}
               >
-                {item.content}
-              </div>
-            )}
+                <span>{item.title}</span>
+                <ChevronDown
+                  className={`w-5 h-5 text-[#5B5B66] transition-transform duration-200 shrink-0 ml-4 ${
+                    isOpen ? 'rotate-180 text-[#4F46E5]' : ''
+                  }`}
+                />
+              </button>
+            </h3>
+            <div
+              id={`accordion-content-${item.id}`}
+              role="region"
+              aria-labelledby={`accordion-btn-${item.id}`}
+              hidden={!isOpen}
+              className="mt-3 text-sm leading-relaxed text-[#5B5B66]"
+            >
+              {item.content}
+            </div>
           </div>
         );
       })}

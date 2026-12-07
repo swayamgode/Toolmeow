@@ -18,10 +18,12 @@ export function constructMetadata({
   type = 'website',
   publishedTime,
 }: MetadataOptions): Metadata {
-  const url = canonical || `${siteConfig.url}${path}`;
+  const normalizedPath = path === '/' ? '' : path;
+  const url = canonical || `${siteConfig.url}${normalizedPath}`;
   const fullTitle = title.toLowerCase().includes(siteConfig.name.toLowerCase())
     ? title
     : `${title} | ${siteConfig.name}`;
+  const ogImageUrl = `${siteConfig.url}/api/og?title=${encodeURIComponent(title)}`;
 
   return {
     title: {
@@ -41,7 +43,7 @@ export function constructMetadata({
       ...(publishedTime ? { publishedTime } : {}),
       images: [
         {
-          url: `${siteConfig.url}/api/og?title=${encodeURIComponent(title)}`,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: title,
@@ -52,7 +54,7 @@ export function constructMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [`${siteConfig.url}/api/og?title=${encodeURIComponent(title)}`],
+      images: [ogImageUrl],
     },
     robots: {
       index: true,
@@ -81,6 +83,18 @@ export function constructMetadata({
   };
 }
 
+export function buildOrganizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/icon-512.png`,
+    email: siteConfig.contactEmail,
+    description: siteConfig.description,
+  };
+}
+
 export function buildWebsiteJsonLd() {
   return {
     '@context': 'https://schema.org',
@@ -104,16 +118,76 @@ export function buildToolJsonLd(tool: {
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': ['WebApplication', 'SoftwareApplication'],
     name: tool.name,
     description: tool.shortDescription,
     url: `${siteConfig.url}/tools/${tool.slug}`,
     applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
+    applicationSubCategory: tool.category,
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    isAccessibleForFree: true,
+    image: `${siteConfig.url}/api/og?title=${encodeURIComponent(tool.name)}`,
+    provider: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
+    },
+  };
+}
+
+export function buildHowToJsonLd(tool: {
+  name: string;
+  shortDescription: string;
+  slug: string;
+  steps: string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: `How to Use ${tool.name}`,
+    description: tool.shortDescription,
+    totalTime: 'PT1M',
+    tool: {
+      '@type': 'HowToTool',
+      name: `${tool.name} Web App`,
+    },
+    step: tool.steps.map((text, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: `Step ${index + 1}`,
+      text,
+      url: `${siteConfig.url}/tools/${tool.slug}#how-to`,
+    })),
+  };
+}
+
+export function buildCollectionJsonLd(collection: {
+  name: string;
+  description: string;
+  url: string;
+  items: { name: string; url: string }[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: collection.name,
+    description: collection.description,
+    url: collection.url,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: collection.items.length,
+      itemListElement: collection.items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
     },
   };
 }
@@ -158,6 +232,7 @@ export function buildArticleJsonLd(article: {
     headline: article.title,
     description: article.description,
     url: article.url,
+    image: `${siteConfig.url}/api/og?title=${encodeURIComponent(article.title)}`,
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     author: {
@@ -171,7 +246,7 @@ export function buildArticleJsonLd(article: {
       url: siteConfig.url,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/favicon.ico`,
+        url: `${siteConfig.url}/icon-192.png`,
       },
     },
     mainEntityOfPage: {

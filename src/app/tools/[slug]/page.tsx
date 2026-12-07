@@ -5,7 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ToolLayout } from '@/components/tools/ToolLayout';
 import { ToolRenderer } from '@/components/tools/ToolRenderer';
 import { TOOLS } from '@/config/tools';
-import { constructMetadata, buildToolJsonLd, buildFaqJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
+import { constructMetadata, buildToolJsonLd, buildFaqJsonLd, buildBreadcrumbJsonLd, buildHowToJsonLd } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
 import { CATEGORIES } from '@/config/categories';
 
@@ -46,6 +46,14 @@ export default async function ToolPage({
 
   const softwareJsonLd = buildToolJsonLd(tool);
   const faqJsonLd = buildFaqJsonLd(tool.content.faqs);
+  const howToJsonLd = tool.content.howTo?.length
+    ? buildHowToJsonLd({
+        name: tool.name,
+        shortDescription: tool.shortDescription,
+        slug: tool.slug,
+        steps: tool.content.howTo,
+      })
+    : null;
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', url: siteConfig.url },
     { name: 'Tools', url: `${siteConfig.url}/tools` },
@@ -63,6 +71,12 @@ export default async function ToolPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      {howToJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

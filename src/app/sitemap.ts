@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages: MetadataRoute.Sitemap = TOOLS.filter((t) => t.status === 'active').map((t) => ({
     url: `${base}/tools/${t.slug}`,
-    lastModified: now,
+    lastModified: t.addedAt ? new Date(t.addedAt) : now,
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
@@ -20,11 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/blog`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
-      priority: 0.8,
+      priority: 0.85,
     },
     ...BLOG_POSTS.map((p) => ({
       url: `${base}/blog/${p.slug}`,
-      lastModified: now,
+      lastModified: p.publishedAt ? new Date(p.publishedAt) : now,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
@@ -33,8 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryPages: MetadataRoute.Sitemap = Object.keys(CATEGORIES).map((slug) => ({
     url: `${base}/category/${slug}`,
     lastModified: now,
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
   }));
 
   const legalPages: MetadataRoute.Sitemap = ['about', 'contact', 'privacy-policy', 'terms', 'disclaimer'].map(
@@ -52,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 1.0,
+    },
+    {
+      url: `${base}/tools`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.95,
     },
     ...toolPages,
     ...blogPages,
